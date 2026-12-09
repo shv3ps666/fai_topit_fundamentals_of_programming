@@ -46,10 +46,10 @@ class StepRange:
         if self.step > 0:
             if self.start >= self.stop:
                 return 0
-            return ceil((self.stop - self.start) / self.step)
+            return (self.stop - self.start + self.step - 1) // self.step
         if self.stop >= self.start:
             return 0
-        return ceil((self.start - self.stop) / abs(self.step))
+        return (self.start - self.stop + abs(self.step) - 1) // abs(self.step)
 
     def __contains__(self, value: object) -> bool:
         if isinstance(value, bool) or not isinstance(value, (int, float)):
