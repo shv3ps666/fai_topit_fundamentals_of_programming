@@ -116,7 +116,7 @@ class CourseJournal:
         for event in self._events:
             type_name=type(event).__name__
             by_type[type_name]=by_type.get(type_name,0)+1
-            by_student[type_name]=by_student.get(type_name,0)+1
+            by_student[event.student_id] = by_student.get(event.student_id, 0) + 1
         return {
             "by_type": by_type,
             "by_student": by_student,
@@ -219,7 +219,7 @@ if __name__ == "__main__":
     scores = ScoreView(journal)
 
     # Первый проход
-    count = sum(1 for _ in scores)
+    count = sum(1 for i in scores)
     # Второй проход
     total = sum(scores)
     # Третий и четвёртый проходы
