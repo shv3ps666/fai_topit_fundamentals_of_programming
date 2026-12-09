@@ -7,7 +7,7 @@
 
 ## Задание 1. Протокол итерации
 
-Создайте `task_1.py` и исследуйте следующий код:
+Создайте `task1.py` и исследуйте следующий код:
 
 ```python
 values = [10, 20, 30]
@@ -48,13 +48,13 @@ def consume(iterable) -> list:
         except StopIteration:
             return a
 # Список
-print('list:     ', consume([10, 20, 30]))
+print('list: ', consume([10, 20, 30]))
 # Кортеж
-print("tuple:    ", consume((1, 2, 3)))
+print("tuple: ", consume((1, 2, 3)))
 # Строка
-print("string:   ", consume("hello"))
+print("string: ", consume("hello"))
 # range
-print("range:    ", consume(range(5)))
+print("range: ", consume(range(5)))
 # Частично использованный итератор
 it = iter([100, 200, 300, 400])
 next(it)  # пропустили 100
@@ -71,10 +71,10 @@ print("iterator: ", consume(it))
 
 Вывод:
 ```
-list:      [10, 20, 30]
-tuple:     [1, 2, 3]
-string:    ['h', 'e', 'l', 'l', 'o']
-range:     [0, 1, 2, 3, 4]
+list:  [10, 20, 30]
+tuple:  [1, 2, 3]
+string:  ['h', 'e', 'l', 'l', 'o']
+range:  [0, 1, 2, 3, 4]
 iterator:  [300, 400]
 ```
 
@@ -85,7 +85,7 @@ lst = [1, 2, 3]
 
 # Повторный обход списка - каждый раз создаётся НОВЫЙ итератор
 print(consume(lst))   # [1, 2, 3]
-print(consume(lst))   # [1, 2, 3] снова всё с начала
+print(consume(lst))   # [1, 2, 3]  снова всё с начала
 
 # Повторный обход итератора - итератор ОДНОРАЗОВЫЙ
 it = iter(lst)
@@ -99,7 +99,7 @@ print(consume(it))    # []
 [1, 2, 3]
 []
 ```
-Для списка каждый вызов `iter(lst)` внутри consume создаёт новый независимый итератор, который начинает проход с самого начала. Поэтому повторные вызовы дают одинаковый результат.
+Для списка каждый вызов `iter(lst)` внутри `consume` создаёт новый независимый итератор, который начинает проход с самого начала. Поэтому повторные вызовы дают одинаковый результат, а уже исчерпанный итератор возвращает `[]`.
 
 ### Практическое расширение
 
@@ -116,6 +116,12 @@ def my_enumerate(iterable, start=0):
         except StopIteration:
             return a
 
+print(my_enumerate(['safs', 'faffa', 'faefaed'],5))
+print(my_enumerate('aaababababa'))
+print(my_enumerate(x ** 2 for x in range(5)))
+
+print('--------------------------------')
+
 def my_zip(first, second):
     first=iter(first)
     second = iter(second)
@@ -125,28 +131,24 @@ def my_zip(first, second):
             a.append((next(first), next(second)))
         except StopIteration:
             return a
-
-print(my_enumerate(['safs', 'faffa', 'faefaed'],5))
-print(my_enumerate('aaababababa'))
-print(my_enumerate(x ** 2 for x in range(5)))
-
 print(my_zip(['safs', 'faffa', 'faefaed'], [3,56,567,4757,444]))
 print(my_zip('moababababa', ['afafe','aeefef','cvxbcxb']))
 print(my_zip((x ** 2 for x in range(5)), 'sjaekfjebdekf'))
-
+print('--------------------------------')
+from task2 import StepRange
 print(my_enumerate(StepRange(0, 5, 1)))
-print(my_zip(StepRange(0, 5, 1),StepRange(2, 11, 3)))
+print(my_zip(StepRange(0, 5, 1), StepRange(2, 11, 3)))
 ```
 Вывод:
 ```
 [(5, 'safs'), (6, 'faffa'), (7, 'faefaed')]
 [(0, 'a'), (1, 'a'), (2, 'a'), (3, 'b'), (4, 'a'), (5, 'b'), (6, 'a'), (7, 'b'), (8, 'a'), (9, 'b'), (10, 'a')]
 [(0, 0), (1, 1), (2, 4), (3, 9), (4, 16)]
-
+--------------------------------
 [('safs', 3), ('faffa', 56), ('faefaed', 567)]
 [('m', 'afafe'), ('o', 'aeefef'), ('a', 'cvxbcxb')]
 [(0, 's'), (1, 'j'), (4, 'a'), (9, 'e'), (16, 'k')]
-
+--------------------------------
 [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)]
 [(0, 2), (1, 5), (2, 8)]
 ```
@@ -157,7 +159,7 @@ print(my_zip(StepRange(0, 5, 1),StepRange(2, 11, 3)))
 
 1. Что должен возвращать `iter()` для итерируемого объекта?
 
-Возращать объект типа итератор.
+Возвращать объект типа итератор.
 
 2. Что должен делать `next()` после исчерпания данных?
 
@@ -165,7 +167,7 @@ print(my_zip(StepRange(0, 5, 1),StepRange(2, 11, 3)))
 
 3. Почему итератор обычно возвращает себя при вызове `iter(iterator)`?
 
-Итератор возвращает себя, чтобы сам итератор был итерируемым объектом и можно было многократно вызывать iter без сброса состояния - за счет этого работает for.
+Итератор возвращает себя, чтобы сам итератор был итерируемым объектом и можно было многократно вызывать `iter` без сброса состояния — за счет этого работает `for`.
 
 ---
 
@@ -199,6 +201,9 @@ list(StepRange(0, 0, 1))
 list(StepRange(0, 5, -1))
 ```
 ```python
+from __future__ import annotations
+
+
 class StepRangeIterator:
     def __init__(self, start: int, stop: int, step: int) -> None:
         self.current: int = start
@@ -240,23 +245,35 @@ class StepRange:
         return StepRangeIterator(self.start, self.stop, self.step)
 
 print(list(StepRange(0, 5, 1)))
+print(len(StepRange(0, 5, 1)))
+
 print(list(StepRange(5, 0, -1)))
+print(len(StepRange(5, 0, -1)))
+
 print(list(StepRange(0, 0, 1)))
+print(len(StepRange(0, 0, 1)))
+
 print(list(StepRange(0, 5, -1)))
+print(len(StepRange(0, 5, -1)))
 ```
 Вывод:
 ```
 [0, 1, 2, 3, 4]
+5
 [5, 4, 3, 2, 1]
+5
 []
+0
 []
+0
 ```
 
 Создайте два итератора одного диапазона и вызывайте `next()` поочередно. В отчете нарисуйте состояние обоих итераторов после каждого шага.
 ```python
 numbers = StepRange(2, 11, 3)
-a=iter(numbers)
-b=iter(numbers)
+print(len(numbers))
+a = iter(numbers)
+b = iter(numbers)
 
 print(next(a))
 print(next(b))
@@ -264,6 +281,16 @@ print(next(a))
 print(next(b))
 print(next(a))
 print(next(b))
+```
+Вывод:
+```
+3
+2
+2
+5
+5
+8
+8
 ```
 ```mermaid
 sequenceDiagram
@@ -293,6 +320,16 @@ sequenceDiagram
     rect rgb(255, 240, 245)
         Note over a,b: Результат: возвращает 5<br/>Состояние: a.current = 8 | b.current = 8
     end
+
+    Note over a: Вызов next(a)
+    rect rgb(240, 248, 255)
+        Note over a,b: Результат: возвращает 8<br/>Состояние: a.current = 11 (исчерпан) | b.current = 8
+    end
+
+    Note over b: Вызов next(b)
+    rect rgb(255, 240, 245)
+        Note over a,b: Результат: возвращает 8<br/>Состояние: a.current = 11 (исчерпан) | b.current = 11 (исчерпан)
+    end
 ```
 
 ### Практическое расширение
@@ -304,10 +341,10 @@ sequenceDiagram
         if self.step > 0:
             if self.start >= self.stop:
                 return 0
-            return ceil((self.stop - self.start) / self.step)
+            return (self.stop - self.start + self.step - 1) // self.step
         if self.stop >= self.start:
             return 0
-        return ceil((self.start - self.stop) / abs(self.step))
+        return (self.start - self.stop + abs(self.step) - 1) // abs(self.step)
 
     def __contains__(self, value: object) -> bool:
         if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -326,54 +363,36 @@ sequenceDiagram
         return f"StepRange({self.start}, {self.stop}, {self.step})"
 ```
 
-Через собственный __contains__() - O(1) операций - одно вычисление, а через явный обход - O(n).
+Проверка:
+```python
+print(StepRange.__contains__(numbers, 5))  # True
+```
+Через собственный `__contains__()` — `O(1)` операций (одно арифметическое вычисление без потери точности `float`, так как `__len__` использует целочисленное деление `//`), а через явный обход — `O(n)`.
 
 ### Вопросы для анализа
 
 1. Почему состояние обхода лучше хранить в отдельном объекте?
 
-Если хранить состояние обхода (например, текущий указатель current) внутри самого объекта StepRange, то этот объект сможет поддерживать только один активный процесс обхода одновременно. Выделение состояния в отдельный класс StepRangeIterator позволяет создавать независимые друг от друга итераторы.
+Если хранить состояние обхода (например, текущий указатель `current`) внутри самого объекта `StepRange`, то этот объект сможет поддерживать только один активный процесс обхода одновременно. Выделение состояния в отдельный класс `StepRangeIterator` позволяет создавать независимые друг от друга итераторы.
 
 2. Что произойдет, если `__iter__()` всегда будет возвращать один и тот же изменяемый итератор?
 
-Пропадет возможность многократного обхода(так как для повторного прохода итератор уже исчерпан).
+Пропадет возможность многократного обхода (так как для повторного прохода итератор уже исчерпан).
 
 3. Сколько памяти относительно числа элементов требует `StepRange`?
 
-StepRange требует O(1)(константный объем) памяти, так как хранит только start, stop и step, вне зависимости от числа элементов.
+`StepRange` требует `O(1)` (константный объем) памяти, так как хранит только `start`, `stop` и `step`, вне зависимости от числа элементов.
 
 ---
 
 ## Задание 3. Генераторы и ленивый конвейер
 
-Создайте `task_3.py` и реализуйте генераторы:
+Создайте `task3.py` и реализуйте генераторы:
 
-```python
-def read_measurements(lines):
-    """Преобразует непустые строки в вещественные числа."""
-
-
-def filter_range(values, minimum: float, maximum: float):
-    """Пропускает только значения из закрытого диапазона."""
-
-
-def moving_average(values, window_size: int):
-    """Выдает скользящее среднее для заданного размера окна."""
-```
-
-Для тестирования используйте:
-
-```python
-raw_lines = ["10.0", "", "12.5", "100.0", "11.5", "13.0", "9.5"]
-```
-
-Постройте конвейер:
-
-```text
-строки → числа → фильтрация диапазона → скользящее среднее
-```
 ```python
 from collections import deque
+import tracemalloc
+
 
 def read_measurements(lines):
     """Преобразует непустые строки в вещественные числа."""
@@ -392,7 +411,7 @@ def filter_range(values, minimum: float, maximum: float):
 
 def moving_average(values, window_size: int):
     """Выдает скользящее среднее для заданного размера окна."""
-    if not isinstance(window_size, int) or isinstance(window_size,bool) or window_size <= 0:
+    if not isinstance(window_size, int) or isinstance(window_size, bool) or window_size <= 0:
         raise ValueError("window_size должен быть положительным")
     window = deque(maxlen=window_size)
     for value in values:
@@ -401,11 +420,7 @@ def moving_average(values, window_size: int):
             yield sum(window) / window_size
 
 
-
-
 raw_lines = ["10.0", "", "12.5", "100.0", "11.5", "13.0", "9.5"]
-
-
 print(list(moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)))
 ```
 Вывод:
@@ -428,15 +443,16 @@ print(list(moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0),
 - создайте новый конвейер и сравните поведение.
 
 ```python
-a=moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
+a = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 print(next(a))
 print(next(a))
 print(list(a))
 #print(next(a)) StopIteration
 
-new=moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
+new = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 print(list(new))
 ```
+Вывод:
 ```
 11.25
 12.0
@@ -451,18 +467,19 @@ print(list(new))
 - генераторное выражение для суммы квадратов большого диапазона.
 
 ```python
-even_squares=[x**2 for x in range(1, 21) if x%2==0]
+even_squares = [x**2 for x in range(1, 21) if x % 2 == 0]
 print(even_squares)
 
 lengths = {len(s) for s in raw_lines if s}
 print(lengths)
 
-dict_squares={n:n**2 for n in range(1,11)}
+dict_squares = {n: n**2 for n in range(1, 11)}
 print(dict_squares)
 
 sum_gen = sum(x**2 for x in range(1, 100001))
 print(sum_gen)
 ```
+Вывод:
 ```
 [4, 16, 36, 64, 100, 144, 196, 256, 324, 400]
 {3, 4, 5}
@@ -472,8 +489,8 @@ print(sum_gen)
 
 Объясните различия между включением и генераторным выражением с точки зрения времени вычисления и памяти.
 
-Включение(список) вычисляет и сохраняет весь список целиком в оперативную память сразу в момент выполнения, работает за O(n) по памяти и позволяет многократно проходить по списку.
-Генераторное выражение вычисляет элементы лениво, по одному значению при запросе, хранит только текущее состояние, работает за O(1) по памяти. Нельзя индексировать и повторно обходить.
+Включение (список) вычисляет и сохраняет весь список целиком в оперативную память сразу в момент выполнения, работает за `O(n)` по памяти и позволяет многократно проходить по списку.
+Генераторное выражение вычисляет элементы лениво, по одному значению при запросе, хранит только текущее состояние, работает за `O(1)` по памяти. Нельзя индексировать и повторно обходить.
 
 ### Практическое расширение
 
@@ -483,8 +500,9 @@ print(sum_gen)
 
 ```python
 def check(n):
-    if not isinstance(n, int) or isinstance(n,bool) or n < 0:
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
         raise ValueError("n(или size) должен быть целым числом >= 0")
+
 
 def take(n, iterable):
     check(n)
@@ -518,29 +536,32 @@ def batch(iterable, size):
     if current:
         yield current
 
+
 # take(n, it) делает ровно n обращений к next() и останавливается
-p=moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
+p = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 print(list(take(2, p)))
 # drop(n, it) пропускает n элементов через next(), затем делает yield из it
-dr=moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
+dr = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 print(list(drop(2, dr)))
 # batch(it, size) копит не больше size элементов в буфере, при заполнении отдаёт list и очищает буфер. Остаток отдаётся последним пакетом
-bat=moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
+bat = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 print(list(batch(bat, 2)))
 
-# Совместное объединение конвейера с drop -> take -> batch в одну ленивую цепочку
+# Совместное объединение конвейера с drop -> take -> batch в одну цепочку
 pipe_chain = moving_average(filter_range(read_measurements(raw_lines), 0.0, 50.0), 2)
 packets = list(batch(take(3, drop(1, pipe_chain)), 2))
 print("Пакеты (drop 1 -> take 3 -> batch по 2):", packets)
 
 
+mem_test = (str(x**2) for x in range(100_000))
 
-mem_test=(str(x**2) for x in range(100_000))
 
 def gen():
     pipe = moving_average(filter_range(read_measurements(mem_test), 0, 100_000), 3)
     for i in pipe:
         pass
+
+
 def with_lists():
     a = [x**2 for x in range(100_000)]
     b = [float(s) for s in a]
@@ -549,7 +570,6 @@ def with_lists():
 
 
 tracemalloc.start()
-# get_traced_memory() возвращает (current, peak) в байтах
 gen()
 current, peak = tracemalloc.get_traced_memory()
 print('Lazy generator:')
@@ -603,13 +623,15 @@ Peak memory: 7045.4 KiB
 ```python
 from dataclasses import dataclass
 
-@dataclass
+
+@dataclass(frozen=True)  # делаем неизменяемым
 class Submission:
     student_id: str
     laboratory_id: str
     attempt: int
     score: float
     comment: str = ""
+
     def __post_init__(self) -> None:
         if not self.student_id.strip():
             raise ValueError("student_id не должен быть пустым")
@@ -619,6 +641,17 @@ class Submission:
             raise ValueError("attempt должен быть положительным числом")
         if not 0 <= self.score <= 100:
             raise ValueError("score должен быть в диапазоне от 0 до 100")
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Submission):
+            return NotImplemented
+        return (
+            self.student_id == other.student_id
+            and self.laboratory_id == other.laboratory_id
+            and self.attempt == other.attempt
+            and self.score == other.score
+            and self.comment == other.comment
+        )
 ```
 
 ### Класс `Student`
@@ -646,10 +679,14 @@ class Student:
         self.student_id = student_id
         self._submissions: list[Submission] = []
         self.student_name = student_name.strip()
+
     def add_submission(self, submission: Submission) -> None:
         if submission.student_id != self.student_id:
-            raise ValueError(f"ID студента в работе ({submission.student_id}) не совпадает с ID текущего студента ({self.student_id}).")
+            raise ValueError(
+                f"ID студента в работе ({submission.student_id}) не совпадает с ID текущего студента ({self.student_id})."
+            )
         self._submissions.append(submission)
+
     @property
     def submissions(self):
         """Возвращает кортеж работ, защищая внутренний список от мутаций извне."""
@@ -667,6 +704,23 @@ class Student:
         scores = [sub.score for sub in self._submissions if sub.laboratory_id == laboratory_id]
         return max(scores) if scores else None
 
+    @classmethod
+    def from_full_name(cls, student_id: str, student_name: str) -> "Student":
+        cleaned_name = " ".join(part.capitalize() for part in student_name.split())
+        return cls(student_id=student_id.strip(), student_name=cleaned_name)
+
+    @staticmethod
+    def is_valid_id(identifier: str) -> bool:
+        return (
+            isinstance(identifier, str)
+            and bool(identifier)
+            and not any(ch.isspace() for ch in identifier)
+        )
+
+    @property
+    def sorted_submissions(self):
+        return sorted(self._submissions, key=lambda x: (x.attempt, x.score))
+
     def __len__(self):
         return len(self._submissions)
 
@@ -677,7 +731,7 @@ class Student:
         return f"Студент: {self.student_name} (ID: {self.student_id}) - попыток: {len(self)}, средний балл: {self.average_score:.2f}"
 
     def __repr__(self):
-        return f'Student(student_id: {self.student_id}, student_name: {self.student_name})'
+        return f"Student(student_id: {self.student_id}, student_name: {self.student_name})"
 ```
 
 ### Класс `Course`
@@ -696,33 +750,39 @@ class Student:
 class Course:
     def __init__(self) -> None:
         self._students: dict[str, Student] = {}
+
     def add_student(self, student: Student):
         if student.student_id in self._students:
-            raise ValueError(f"Студент с ID {student.student_id} уже зарегистрирован на курсе.")
+            raise ValueError(f"Студент с ID {student.student_id} уже зарегистрирован на курсе")
         self._students[student.student_id] = student
+
     def get_student(self, student_id: str):
         if student_id not in self._students:
-            raise KeyError(f"Студент с ID {student_id} не найден на курсе.")
+            raise KeyError(f"Студент с ID {student_id} не найден на курсе")
         return self._students[student_id]
+
     def submit(self, submission: Submission):
         student = self.get_student(submission.student_id)
         student.add_submission(submission)
 
     def top_students(self, limit: int = 3):
         if limit < 0:
-            raise ValueError("Параметр limit не может быть отрицательным.")
-        ranked = sorted(self._students.values(), key=lambda student: student.average_score,reverse=True,)
+            raise ValueError("Параметр limit не может быть отрицательным")
+        ranked = sorted(self._students.values(), key=lambda student: student.average_score, reverse=True)
         return ranked[:limit]
+
     def __len__(self):
         return len(self._students)
+
     def __iter__(self):
         return iter(self._students.values())
+
     def __contains__(self, student_id: str):
         return student_id in self._students
 ```
-Добавлен альтернативный конструктор `Student.from_full_name(student_id, full_name)` и статический метод проверки корректности идентификатора.
+Добавлен альтернативный конструктор `Student.from_full_name(student_id, student_name)` и статический метод проверки корректности идентификатора `Student.is_valid_id`.
 
-Дополнительно реализован сравнение объектов `Submission` по содержимому и сортировку работ по номеру попытки и результату.
+Дополнительно реализованы сравнение объектов `Submission` по содержимому (`__eq__`) и сортировка работ по номеру попытки и результату (`sorted_submissions`) без изменения исходного списка.
 
 ### Анализ архитектуры
 
@@ -738,21 +798,21 @@ classDiagram
         +get_student(student_id: str) Student
         +submit(submission: Submission) None
         +top_students(limit: int = 3) list~Student~
-        +__contains__(student_id: object) bool
+        +__contains__(student_id: str) bool
         +__len__() int
         +__iter__() Iterator~Student~
     }
 
     class Student {
         +str student_id
-        +str name
+        +str student_name
         -list~Submission~ _submissions
-        +from_full_name(student_id: str, full_name: str)$ Student
+        +from_full_name(student_id: str, student_name: str)$ Student
         +is_valid_id(identifier: str)$ bool
         +add_submission(submission: Submission) None
-        +submissions() tuple~Submission~
-        +sorted_submissions() list~Submission~
-        +average_score() float
+        +submissions tuple~Submission~
+        +sorted_submissions list~Submission~
+        +average_score float
         +best_score(laboratory_id: str) float | None
         +__len__() int
         +__iter__() Iterator~Submission~
@@ -768,10 +828,10 @@ classDiagram
         +float score
         +str comment
         +__post_init__() None
-        +__lt__(other: object) bool
+        +__eq__(other: object) bool
     }
 
-    Course o--  Student : хранит
+    Course o-- Student : хранит
     Student *-- Submission : содержит
 ```
 2. Покажите, где используется композиция.
@@ -782,18 +842,19 @@ classDiagram
 
 3. Объясните, почему наследование между `Student` и `Submission` было бы некорректным.
 
-Наследование выражает отношение **"является"** (*is-a*)
-*   Студент не является сданной работой, и сданная работа не является студентом.
-*   Между ними отношение **"имеет"** (*has-a*): у одного студента может быть много работ (связь "один ко многим").
-*   Если бы `Student` наследовался от `Submission`, то у студента появились бы бессмысленные атрибуты вроде `attempt` и `laboratory_id`, и он смог бы хранить только одну попытку вместо списка. 
+Наследование выражает отношение **"является"** (*is-a*):
+* Студент не является сданной работой, и сданная работа не является студентом.
+* Между ними отношение **"имеет"** (*has-a*): у одного студента может быть много работ (связь "один ко многим").
+* Если бы `Student` наследовался от `Submission`, то у студента появились бы бессмысленные атрибуты вроде `attempt` и `laboratory_id`, и он смог бы хранить только одну попытку вместо списка.
 
 4. Объясните, какие инварианты защищает каждый класс.
 
 | Класс | Защищаемые инварианты |
 |---|---|
-| **`Submission`** | • `student_id` и `laboratory_id` — непустые строки без пробелов.<br>• `attempt` — строго положительное число (больше 0).<br>• `score` — число строго в диапазоне от `0` до `100`.<br>• При `frozen=True` состояние объекта нельзя изменить после создания. |
-| **`Student`** | • `student_id` валиден, `name` не пустое.<br>• В `_submissions` попадают только работы с совпадающим `student_id`.<br>• Внутренний список `_submissions` защищён от мутаций извне (свойство `submissions` возвращает неизменяемый `tuple`, а `sorted_submissions()` возвращает новый список). |
+| **`Submission`** | • `student_id` и `laboratory_id` — непустые строки.<br>• `attempt` — строго положительное число (больше 0).<br>• `score` — число строго в диапазоне от `0` до `100`.<br>• При `frozen=True` состояние объекта нельзя изменить после создания. |
+| **`Student`** | • `student_id` валиден (`is_valid_id`: без пробелов и не пустой), `student_name` не пустое.<br>• В `_submissions` попадают только работы с совпадающим `student_id`.<br>• Внутренний список `_submissions` защищён от мутаций извне (свойство `submissions` возвращает неизменяемый `tuple`, а `sorted_submissions` возвращает новый список). |
 | **`Course`** | • Уникальность студентов: нельзя зарегистрировать двух студентов с одинаковым `student_id`.<br>• Работу через `submit()` можно сдать только за уже зарегистрированного на курсе студента.<br>• Параметр `limit` в `top_students()` не может быть отрицательным. |
+
 5. Приведите примеры работы стандартных функций `len()`, `iter()` и оператора `in` с созданными объектами.
 
 ```python
@@ -810,7 +871,7 @@ course1.submit(Submission("s102", "lab_1", attempt=1, score=90.0))
 
 # Функция len() вызывает __len__
 print(len(course1))  # 2 (количество зарегистрированных студентов)
-print(len(s1))      # 2 (количество попыток у студента s1)
+print(len(s1))       # 2 (количество попыток у студента s1)
 
 # Функция iter() и цикл for вызывают __iter__
 # Обход студентов на курсе
@@ -823,11 +884,40 @@ print(next(sub_iterator))  # Submission(student_id='s101', laboratory_id='lab_1'
 print(next(sub_iterator))  # Submission(student_id='s101', laboratory_id='lab_1', attempt=2, score=95.0, comment='')
 
 # Оператор in вызывает __contains__
-print("s101" in course)  # True
-print("s999" in course)  # False
+print("s101" in course1)  # True
+print("s999" in course1)  # False
 
 target = Submission("s101", "lab_1", attempt=2, score=95.0)
-print(target in s1)      # True
+print(target in s1)       # True
+```
+Вывод сценария `task4.py`:
+```
+Студент: Иван Петров (ID: s101) - попыток: 3, средний балл: 85.17
+Student(student_id: s101, student_name: Иван Петров)
+Всего попыток: 3
+Лучший за lab_1: 95.0
+lab_1 (попытка 1): 72.5
+lab_1 (попытка 2): 95.0
+lab_2 (попытка 1): 88.0
+---------
+True
+s101
+Иван Петров
+Студент: Иван Петров (ID: s101) - попыток: 0, средний балл: 0.00
+True
+False
+True
+False
+[(1, 75.0), (1, 95.0), (2, 90.0)]
+[(2, 90.0), (1, 75.0), (1, 95.0)]
+2
+2
+Иван Петров
+Submission(student_id='s101', laboratory_id='lab_1', attempt=1, score=80.0, comment='')
+Submission(student_id='s101', laboratory_id='lab_1', attempt=2, score=95.0, comment='')
+True
+False
+True
 ```
 
 ## Задание 5. Расширяемый журнал учебного курса
@@ -851,8 +941,9 @@ print(target in s1)      # True
 Каждый класс должен реализовать `describe()` и содержать только относящиеся к нему данные.
 ```python
 from abc import ABC, abstractmethod
-from datetime import datetime
-from task_4 import Student, Submission
+from datetime import datetime, date
+from task4 import Student, Submission
+
 
 class CourseEvent(ABC):
     """Общая информация о событиях курса"""
@@ -875,6 +966,7 @@ class CourseEvent(ABC):
 
 
 class SubmissionEvent(CourseEvent):
+    """Сдача работы"""
     def __init__(self, submission: Submission):
         super().__init__()
         self.submission = submission
@@ -883,6 +975,7 @@ class SubmissionEvent(CourseEvent):
     @property
     def student_id(self) -> str:
         return self.submission.student_id
+
     @property
     def created_at(self) -> datetime:
         return self._created_at
@@ -890,7 +983,9 @@ class SubmissionEvent(CourseEvent):
     def describe(self):
         return f'Сдача. Студент {self.student_id} сдал {self.submission.laboratory_id}, попытка {self.submission.attempt}. Дата: {self.created_at}'
 
+
 class AttendanceEvent(CourseEvent):
+    """Посещение"""
     def __init__(self, student_id, att_date):
         super().__init__()
         self.att_date = att_date
@@ -908,16 +1003,19 @@ class AttendanceEvent(CourseEvent):
     def describe(self):
         return f"Посещение. id студента: {self.student_id}. Создан: {self.created_at}. Дата посещения: {self.att_date}"
 
+
 class CommentEvent(CourseEvent):
     """Событие с комментарием"""
-    def __init__(self,student_id, comment):
+    def __init__(self, student_id, comment):
         super().__init__()
         self.comment = comment
         self._student_id = student_id
         self._created_at = datetime.now()
+
     @property
     def student_id(self):
         return self._student_id
+
     @property
     def created_at(self):
         return self._created_at
@@ -953,15 +1051,19 @@ class CourseJournal:
     def __getitem__(self, item):
         return self._events[item]
 
+    def add_event(self, event: CourseEvent):
+        self._events.append(event)
+
     def events_for_student(self, student_id):
         """Генератор событий для конкретного студента."""
         for event in self._events:
             if event.student_id == student_id:
                 yield event
+
     def events_by_type(self, event_type):
         """Генератор событий определённого типа"""
         for event in self._events:
-            if event.type == event_type:
+            if isinstance(event, event_type):
                 yield event
 
     def __str__(self):
@@ -972,12 +1074,12 @@ class CourseJournal:
 
     def summary(self):
         """Возвращает сводку без раскрытия внутреннего списка"""
-        by_type={}
-        by_student={}
+        by_type = {}
+        by_student = {}
         for event in self._events:
-            type_name=type(event).__name__
-            by_type[type_name]=by_type.get(type_name,0)+1
-            by_student[type_name]=by_student.get(type_name,0)+1
+            type_name = type(event).__name__
+            by_type[type_name] = by_type.get(type_name, 0) + 1
+            by_student[event.student_id] = by_student.get(event.student_id, 0) + 1
         return {
             "by_type": by_type,
             "by_student": by_student,
@@ -998,7 +1100,7 @@ def render_timeline(events) -> str:
 ```python
 def render_timeline(events) -> str:
     """Формирует временную шкалу, вызывая describe() у каждого события."""
-    res=[]
+    res = []
     for event in sorted(events, key=lambda event: event.created_at):
         res.append(event.describe())
     return "\n".join(res)
@@ -1007,6 +1109,18 @@ def render_timeline(events) -> str:
 ### Пользовательский протокол
 
 Создайте класс `ScoreView`, который лениво обходит только результаты событий сдачи. Он должен быть отдельным итерируемым объектом и поддерживать повторный обход.
+
+```python
+class ScoreView:
+    """Ленивое представление результатов только для событий сдачи."""
+    def __init__(self, events) -> None:
+        self._events = events
+
+    def __iter__(self):
+        for event in self._events:
+            if isinstance(event, SubmissionEvent):
+                yield event.submission.score
+```
 
 ### Демонстрационный сценарий
 
@@ -1067,7 +1181,7 @@ print(render_timeline(journal))
 scores = ScoreView(journal)
 
 # Первый проход
-count = sum(1 for _ in scores)
+count = sum(1 for i in scores)
 # Второй проход
 total = sum(scores)
 # Третий и четвёртый проходы
@@ -1082,28 +1196,152 @@ print(f"Повторный обход (список): {list(scores)}")
 ```
 В отчете сравните три механизма расширения поведения: наследование, композицию и протоколы Python. Объясните, какой механизм использован в каждой части решения и почему.
 
-Наследование(отношение «является» (is-a)) задаёт строгий общий контракт через базовый класс (ABC) и позволяет переиспользовать общий код.
+Наследование (отношение «является» (*is-a*)) задаёт строгий общий контракт через базовый класс (`ABC`) и позволяет переиспользовать общий код.
 
-В композиции(отношение «содержит» (has-a)) один объект включает в себя другие и делегирует им работу. Легко менять части независимо друг от друга.
+В композиции (отношение «содержит» (*has-a*)) один объект включает в себя другие и делегирует им работу. Легко менять части независимо друг от друга.
 
-Протоколы Python(«ведёт себя как» (behaves-like)) подразумевает	реализацию магических методов (__iter__, __len__, __getitem__). Встраивает классы в стандартные функции и синтаксис Python без общего предка.
+Протоколы Python («ведёт себя как» (*behaves-like*)) подразумевают реализацию магических методов (`__iter__`, `__len__`, `__getitem__`). Встраивает классы в стандартные функции и синтаксис Python без общего предка.
 
-Наследование - иерархия CourseEvent: SubmissionEvent, AttendanceEvent, CommentEvent:
-Все три класса логически являются событиями курса.
-
-Композиция - Student + Submission, Course + Student, CourseJournal + CourseEvent, SubmissionEvent + Submission, ScoreView + CourseJournal:
-Студент содержит работы, журнал хранит события, а ScoreView оборачивает коллекцию событий.
-
-Протоколы Python - CourseJournal, Student, Course, Submission, ScoreView, render_timeline
+- **Наследование** — иерархия `CourseEvent`: `SubmissionEvent`, `AttendanceEvent`, `CommentEvent`, `DeadlineEvent` (все классы логически являются событиями курса).
+- **Композиция** — `Student` + `Submission`, `Course` + `Student`, `CourseJournal` + `CourseEvent`, `SubmissionEvent` + `Submission`, `ScoreView` + `CourseJournal`, `FilteredJournalView` + `CourseJournal` (объекты хранят части или оборачивают источник событий и предикат).
+- **Протоколы Python** — `CourseJournal`, `Student`, `Course`, `Submission`, `ScoreView`, `FilteredJournalView`, `render_timeline`.
 
 ### Практическое расширение
 
 Добавьте новый тип `DeadlineEvent`, не изменяя `render_timeline()`. Затем создайте класс `FilteredJournalView`, который принимает журнал и предикат и лениво предоставляет только подходящие события. Покажите фильтрацию через именованную функцию и `lambda`, а также повторный обход представления.
 
+```python
+class DeadlineEvent(CourseEvent):
+    """Событие с информацией о сроке сдачи работы."""
+    def __init__(self, student_id: str, laboratory_id: str, deadline: date) -> None:
+        self._student_id = student_id
+        self.laboratory_id = laboratory_id
+        self.deadline = deadline
+        self._created_at = datetime.now()
+
+    @property
+    def student_id(self) -> str:
+        return self._student_id
+
+    @property
+    def created_at(self) -> datetime:
+        return self._created_at
+
+    def describe(self) -> str:
+        return f"Дедлайн. Студент {self.student_id}, работа {self.laboratory_id}. Срок сдачи: {self.deadline}"
+
+
+class FilteredJournalView:
+    """Ленивое фильтруемое представление журнала событий."""
+
+    def __init__(self, journal, predicate) -> None:
+        self._journal = journal
+        self._predicate = predicate
+
+    def __iter__(self):
+        for event in self._journal:
+            if self._predicate(event):
+                yield event
+
+
+# Добавляем события дедлайнов в существующий журнал
+journal.add_event(DeadlineEvent("s101", "lab_5", date(2026, 5, 20)))
+journal.add_event(DeadlineEvent("s102", "lab_5", date(2026, 5, 20)))
+
+# 1. Полиморфизм: render_timeline() работает с DeadlineEvent без изменений
+print("=== Временная шкала с учётом DeadlineEvent ===")
+print(render_timeline(journal))
+
+# 2. Фильтрация через именованную функцию (сдачи с баллом >= 85)
+def is_high_score_submission(event: CourseEvent) -> bool:
+    return isinstance(event, SubmissionEvent) and event.submission.score >= 85.0
+
+high_scores_view = FilteredJournalView(journal, is_high_score_submission)
+print("\n=== Сдачи с высоким баллом (именованная функция) ===")
+print(render_timeline(high_scores_view))
+
+# 3. Фильтрация через lambda (все дедлайны конкретного студента)
+s101_deadlines = FilteredJournalView(
+    journal,
+    lambda event: isinstance(event, DeadlineEvent) and event.student_id == "s101",
+)
+print("\n=== Дедлайны студента s101 (lambda) ===")
+for event in s101_deadlines:
+    print(" ", event.describe())
+
+# 4. Проверка повторного обхода одного и того же представления
+first_pass = [event.describe() for event in high_scores_view]
+second_pass = [event.describe() for event in high_scores_view]
+
+print("\n=== Повторный обход FilteredJournalView ===")
+print(f"Первый проход: {len(first_pass)} событий")
+print(f"Второй проход: {len(second_pass)} событий")
+assert first_pass == second_pass
+```
+
+Вывод демонстрационного сценария `task5.py`:
+```text
+=== События студента s103 ===
+  Посещение. id студента: s103. Создан: 2026-12-09 13:23:43.231334. Дата посещения: 2026-05-01
+  Сдача. Студент s103 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231349
+  Комментарий: Добавьте тесты для граничных случаев. id студента: s103. Создан: 2026-12-09 13:23:43.231350
+
+=== Все комментарии ===
+  Комментарий: Нужно доработать проверку инвариантов. id студента: s101. Создан: 2026-12-09 13:23:43.231340
+  Комментарий: Чистый код, отличная работа!. id студента: s102. Создан: 2026-12-09 13:23:43.231346
+  Комментарий: Добавьте тесты для граничных случаев. id студента: s103. Создан: 2026-12-09 13:23:43.231350
+
+=== Срез журнала [3:6] ===
+  Сдача. Студент s101 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231339
+  Комментарий: Нужно доработать проверку инвариантов. id студента: s101. Создан: 2026-12-09 13:23:43.231340
+  Сдача. Студент s101 сдал lab_1, попытка 2. Дата: 2026-12-09 13:23:43.231343
+
+=== Временная шкала всего курса ===
+Посещение. id студента: s101. Создан: 2026-12-09 13:23:43.231314. Дата посещения: 2026-05-01
+Посещение. id студента: s102. Создан: 2026-12-09 13:23:43.231332. Дата посещения: 2026-05-01
+Посещение. id студента: s103. Создан: 2026-12-09 13:23:43.231334. Дата посещения: 2026-05-01
+Сдача. Студент s101 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231339
+Комментарий: Нужно доработать проверку инвариантов. id студента: s101. Создан: 2026-12-09 13:23:43.231340
+Сдача. Студент s101 сдал lab_1, попытка 2. Дата: 2026-12-09 13:23:43.231343
+Сдача. Студент s102 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231345
+Комментарий: Чистый код, отличная работа!. id студента: s102. Создан: 2026-12-09 13:23:43.231346
+Сдача. Студент s103 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231349
+Комментарий: Добавьте тесты для граничных случаев. id студента: s103. Создан: 2026-12-09 13:23:43.231350
+
+=== Статистика по ScoreView ===
+Всего сдач: 4
+Мин: 65.0, Макс: 95.0, Средний: 80.62
+Повторный обход (список): [65.0, 95.0, 88.5, 74.0]
+
+=== Временная шкала с учётом DeadlineEvent ===
+Посещение. id студента: s101. Создан: 2026-12-09 13:23:43.231314. Дата посещения: 2026-05-01
+Посещение. id студента: s102. Создан: 2026-12-09 13:23:43.231332. Дата посещения: 2026-05-01
+Посещение. id студента: s103. Создан: 2026-12-09 13:23:43.231334. Дата посещения: 2026-05-01
+Сдача. Студент s101 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231339
+Комментарий: Нужно доработать проверку инвариантов. id студента: s101. Создан: 2026-12-09 13:23:43.231340
+Сдача. Студент s101 сдал lab_1, попытка 2. Дата: 2026-12-09 13:23:43.231343
+Сдача. Студент s102 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231345
+Комментарий: Чистый код, отличная работа!. id студента: s102. Создан: 2026-12-09 13:23:43.231346
+Сдача. Студент s103 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231349
+Комментарий: Добавьте тесты для граничных случаев. id студента: s103. Создан: 2026-12-09 13:23:43.231350
+Дедлайн. Студент s101, работа lab_5. Срок сдачи: 2026-05-20
+Дедлайн. Студент s102, работа lab_5. Срок сдачи: 2026-05-20
+
+=== Сдачи с высоким баллом (именованная функция) ===
+Сдача. Студент s101 сдал lab_1, попытка 2. Дата: 2026-12-09 13:23:43.231343
+Сдача. Студент s102 сдал lab_1, попытка 1. Дата: 2026-12-09 13:23:43.231345
+
+=== Дедлайны студента s101 (lambda) ===
+  Дедлайн. Студент s101, работа lab_5. Срок сдачи: 2026-05-20
+
+=== Повторный обход FilteredJournalView ===
+Первый проход: 2 событий
+Второй проход: 2 событий
+```
 
 Вывод о связи Python Data Model со встроенными операциями языка:
 
-Python Data Model - это единый набор протоколов на основе специальных методов, через который пользовательские классы напрямую интегрируются во встроенные операции, операторы и функции языка.
+Python Data Model — это единый набор протоколов на основе специальных методов, через который пользовательские классы напрямую интегрируются во встроенные операции, операторы и функции языка.
 То есть реализация магических методов внутри классов позволяет пользовательским объектам вести себя так же, как встроенным коллекциям.
 
 ---
