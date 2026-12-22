@@ -1,0 +1,7 @@
+student_id,laboratory_id,score,comment,status
+s002,lab_01,92.0,Отличная работа,accepted
+s003,lab_01,92.0,Чистый код,accepted
+s004,lab_01,76.5,Есть замечания по оформлению,submitted
+s002,lab_01,150.0,Слишком большой балл,submitted
+s999,lab_01,80.0,Несуществующий студент,submitted
+s003,lab_01,abc,Нечисловой результат,submitted
